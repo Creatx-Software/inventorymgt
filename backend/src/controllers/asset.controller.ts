@@ -12,7 +12,7 @@ export function buildAssetRouter(opts: AssetCrudOptions) {
   const perm = `${opts.assetType}s`;
 
   router.get('/', async (req: AuthRequest, res: Response) => {
-    const { page, pageSize, search, sortBy, sortDir, includeDeleted, deinducted, ...rest } = req.query as any;
+    const { page, pageSize, search, sortBy, sortDir, includeDeleted, decommissioned, ...rest } = req.query as any;
     const filters: Record<string, string> = {};
     for (const [k, v] of Object.entries(rest)) {
       if (typeof v === 'string') filters[k] = v;
@@ -25,7 +25,7 @@ export function buildAssetRouter(opts: AssetCrudOptions) {
       sortDir: (sortDir as 'asc' | 'desc') || undefined,
       filters,
       includeDeleted: includeDeleted === 'true',
-      deinducted: deinducted === 'true' ? true : deinducted === 'false' ? false : undefined,
+      decommissioned: decommissioned === 'true' ? true : decommissioned === 'false' ? false : undefined,
     });
     res.json(result);
   });
